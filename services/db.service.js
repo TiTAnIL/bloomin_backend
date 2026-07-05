@@ -1,15 +1,10 @@
 const MongoClient = require('mongodb').MongoClient
-
 const config = require('../config')
+const logger = require('./logger.service')
 
 module.exports = {
-    getCollection
+    getCollection,
 }
-
-const dbName = 'bloomin'
-const dbUserName ='titan'
-const dbPassword ='titnt2020'
-
 
 var dbConn = null
 
@@ -26,16 +21,19 @@ async function getCollection(collectionName) {
 
 async function connect() {
     if (dbConn) return dbConn
+
+    const mongoUri = config.getMongoUri()
+    if (!mongoUri) {
+        throw new Error('MongoDB connection is not configured. Set MONGODB_URI or DB_USER/DB_PASS.')
+    }
+
     try {
-        const client = await MongoClient.connect(`mongodb+srv://${dbUserName}:${dbPassword}@cluster0.idvstym.mongodb.net/?retryWrites=true&w=majority`, { useNewUrlParser: true, useUnifiedTopology: true })
-        const db = client.db(dbName)
+        const client = await MongoClient.connect(mongoUri)
+        const db = client.db(config.dbName)
         dbConn = db
         return db
     } catch (err) {
-        console.log('mongoDB error: ',err)
         logger.error('Cannot Connect to DB', err)
         throw err
     }
 }
-
-

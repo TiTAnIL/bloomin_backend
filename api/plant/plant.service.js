@@ -96,7 +96,8 @@ function _buildCriteria(filterBy) {
     'Balcony': { key: 'location', operator: '$eq' },
     'difficulty': { key: 'difficulty', operator: '$eq' },
     'lightning': { key: 'lightning', operator: '$eq' },
-    'watering': { key: 'irrigation', operator: '$eq' }
+    'watering': { key: 'watering', operator: '$eq' },
+    'byUserId': { key: 'byUserId', operator: '$eq' },
   }
 
   for (const key in filterBy) {
